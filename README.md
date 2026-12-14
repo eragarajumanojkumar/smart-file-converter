@@ -4,7 +4,30 @@
 
 A free static website for compressing, resizing and converting images and PDFs. Use it to prepare an application photo, reduce an attachment or rearrange document pages. Everything runs in your browser. There is no backend, account, database, API key, subscription or ad network.
 
+[![Smart File Converter homepage with shortcuts for image and PDF compression](docs/images/home.png)](https://eragarajumanojkumar.github.io/smart-file-converter/)
+
+## Documentation
+
+| I want to… | Start here |
+| --- | --- |
+| Try the converter without personal documents | [Compress a sample JPG to 50 KB](docs/USER_GUIDE.md#compress-image) or [reorder pages in a practice PDF](docs/USER_GUIDE.md#split-pdf) |
+| Prepare an application photo, signature or scan | [Step-by-step guide to all 11 tools](docs/USER_GUIDE.md) |
+| Fix a rejected file, missed target or failed download | [Troubleshooting](docs/TROUBLESHOOTING.md) |
+| Understand how the code works | [Architecture, file lifecycle and algorithms](docs/DEVELOPER_GUIDE.md) |
+| Make a change and verify it | [Contribution guide](CONTRIBUTING.md) · [Test commands](#test-the-application) · [Test report](TESTING.md) |
+| Publish a copy or update the live site | [Git and GitHub](#git-and-github) · [GitHub Pages](#publish-on-github-pages) · [Alternative hosting](#alternative-hosting) |
+| Check data handling or future plans | [Privacy](PRIVACY.md) · [Roadmap](ROADMAP.md) · [License](LICENSE) |
+
+**First visit?** [Open the live site](https://eragarajumanojkumar.github.io/smart-file-converter/#tools), choose a tool and select a file. Save your output before changing tools. The editor clears the previous session when you leave it.
+
 ## Try it locally
+
+If you already have the project folder, skip the clone. Otherwise, open a terminal in the directory where you keep projects and run the following commands.
+
+```sh
+git clone https://github.com/eragarajumanojkumar/smart-file-converter.git
+cd smart-file-converter
+```
 
 1. Open Visual Studio Code and select **File → Open Folder**. Pick the folder called `smart-file-converter` that contains `index.html`. Open only that folder.
 2. Choose **Terminal → New Terminal**. Run the command below from that folder. On Windows you can also use `py` in place of `python`.
@@ -69,11 +92,18 @@ smart-file-converter/
   tests/
     browser.cjs
     layout.cjs
+  docs/
+    USER_GUIDE.md
+    DEVELOPER_GUIDE.md
+    TROUBLESHOOTING.md
+    examples/
+    images/
   robots.txt
   sitemap.xml
   .nojekyll
   .gitignore
   README.md
+  CONTRIBUTING.md
   PRIVACY.md
   TESTING.md
   ROADMAP.md
@@ -82,6 +112,7 @@ smart-file-converter/
 
 - **index.html** contains the Bootstrap navigation, homepage, tool directory, information sections, editor container and footer. Edit the Issues URL here to change the contact destination.
 - **css/style.css** adds the palette, typography, responsive spacing, cards, drag area and previews on top of Bootstrap.
+- **docs** contains illustrated instructions, synthetic practice files, technical notes and recovery steps. **CONTRIBUTING.md** explains how to test a change and submit it for review.
 - **js/main.js** connects the page. `navigate` reads the hash, `openTool` creates a session, `addFiles` validates a batch, `run` handles progress and cancellation, `showResults` compares bytes, `zipFiles` packages outputs and `closeEditor` releases URLs.
 - **js/editor.js** contains form construction and validation. `createEditor` builds the current form, `bindSettings` updates dependent inputs and previews, and `readOptions` translates user entries into processing settings.
 - **js/image-tools.js** holds configurable limits, signature checks, decoding, thumbnails and Canvas processing. `inkBounds` finds signature edges, `drawImage` places an image, `encode` verifies the Blob type and `processImage` manages the size search.
