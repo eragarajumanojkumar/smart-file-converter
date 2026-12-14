@@ -2,7 +2,13 @@
 
 Tested 14 December 2026 on Windows. The automated checks use generated noise images, transparent images, a synthetic ink mark, PDFs with known text and page sizes, an encrypted sample and damaged byte sequences. No personal documents are needed. The measured sizes below are examples from Chrome. Different encoders and source content produce different files.
 
-## Local results
+## Verified public deployment
+
+[Smart File Converter on GitHub Pages](https://eragarajumanojkumar.github.io/smart-file-converter/) was served over HTTPS from the root of the main branch. GitHub reported a successful build with HTTPS enforced. The homepage, JavaScript modules, CSS, SVGs, robots.txt, sitemap and PDF.js module and worker returned HTTP 200 and matched the local files byte for byte.
+
+The public site at application commit [d50217e](https://github.com/eragarajumanojkumar/smart-file-converter/commit/d50217e) passed the end-to-end tests for all 11 tools in Chrome 158 at 1366 × 850 and Edge 159 at 375 × 850. The public Chrome layout and navigation checks passed at all seven requested widths. No third-party HTTP or non-GET requests were observed by the page checks during conversion. The host still receives normal requests for the site.
+
+## Functional results
 
 | Scenario | Result | Evidence |
 | --- | --- | --- |
@@ -34,6 +40,7 @@ Tested 14 December 2026 on Windows. The automated checks use generated noise ima
 ## Issues and coverage gaps
 
 - The first concurrent local runs overloaded the development server and failed to fetch some dependencies. Rerunning with a larger request queue resolved those errors. For manual development run a single browser suite at a time.
-- Playwright Firefox on Windows timed out on some repeated download events. The tests use independent tabs for groups of tools and the ZIP option for WebP in that engine. A separate Selenium run on installed Firefox downloaded a direct WebP, which Pillow reopened at 320 × 200. Single WebP exports also offer a ZIP fallback.
+- Playwright Firefox 162 on Windows timed out on some repeated download events in a combined run. The image cases passed and a separate process completed the PDF, passport, signature, bulk and interaction checks. To repeat just that second group in PowerShell, set `$env:PDF_ONLY="1"`, run `node tests/browser.cjs firefox`, then clear the variable with `Remove-Item Env:PDF_ONLY`. Playwright uses the ZIP option for WebP in Firefox. A separate Selenium run on installed Firefox 160 downloaded a direct WebP, which Pillow reopened at 320 × 200.
+- One concurrent WebKit rerun timed out waiting for an upload. The entire suite passed in a standalone WebKit 27.2 run at 375 × 850. Test automation now waits for the specific editor before selecting files.
 - Physical iPhone Safari and Android devices were unavailable. WebKit on Windows is a browser-engine test, not a device test. Browser download decisions, low-storage failures, very large PDFs, every possible font, signed forms, every preset combination and screen-reader behavior were not exhaustively tested. Netlify, Vercel, Flutter and future AI features were outside the active deployment.
 - See [README.md](README.md) for setup and repeatable commands. Review actual outputs before using personal documents.
