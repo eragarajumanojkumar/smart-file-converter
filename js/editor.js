@@ -98,7 +98,7 @@ export function createEditor(id, card, query, pdf, multiple) {
   $('editor').innerHTML = `
     <div class="d-flex gap-3 align-items-center mt-4 mb-2" id="toolTitle"><h1 tabindex="-1" class="mb-0 fs-2">${title}</h1></div>
     <p class="mb-4">${card.querySelector('p').textContent}</p>
-    <form id="toolForm" novalidate>
+    <form id="toolForm" data-tool="${id}" novalidate>
       <fieldset id="inputs">
         <div class="row g-4 align-items-start">
           <div class="col-lg-7">

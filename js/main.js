@@ -162,7 +162,7 @@ function openTool(id, card, query) {
     $('progress').value = done;
   }
   async function run(label, task) {
-    if (controller) return;
+    if (controller || disposed) return;
     controller = new AbortController();
     const signal = controller.signal;
     $('inputs').disabled = true;
@@ -190,7 +190,7 @@ function openTool(id, card, query) {
   }
 
   function addFiles(files) {
-    if (controller) return;
+    if (controller || disposed) return;
     invalidate();
     run('Checking files…',async signal => {
       if (!files.length) throw new Error('Choose a file first.');

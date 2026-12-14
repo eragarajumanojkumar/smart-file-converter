@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://eragarajumanojkumar.github.io/smart-file-converter/sitemap.xml

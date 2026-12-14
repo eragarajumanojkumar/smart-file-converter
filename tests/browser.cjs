@@ -13,7 +13,7 @@ const log = (...args) => console.log('PASS',...args);
 const loc = selector => page.locator(selector);
 async function tool(id, files) {
   await page.goto(host+'#'+id);
-  await loc('#picker').waitFor({state:'attached'});
+  await loc('form[data-tool="'+id.split('?')[0]+'"] #picker').waitFor({state:'attached'});
   if (files) await upload(files);
 }
 async function upload(files) {

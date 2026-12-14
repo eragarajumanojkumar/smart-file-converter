@@ -1,5 +1,7 @@
 # Smart File Converter
 
+[Open the website](https://eragarajumanojkumar.github.io/smart-file-converter/) · [Browse the code](https://github.com/eragarajumanojkumar/smart-file-converter) · [Report an issue](https://github.com/eragarajumanojkumar/smart-file-converter/issues)
+
 A free static website for compressing, resizing and converting images and PDFs. Use it to prepare an application photo, reduce an attachment or rearrange document pages. Everything runs in your browser. There is no backend, account, database, API key, subscription or ad network.
 
 ## Try it locally
