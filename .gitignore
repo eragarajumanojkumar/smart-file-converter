@@ -1,0 +1,12 @@
+# Local tools and generated samples
+.work/
+node_modules/
+test-results/
+playwright-report/
+*.log
+.env*
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+*.zip

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" fill="none">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#56adff"/><stop offset="1" stop-color="#c5ebff"/></linearGradient>
+    <linearGradient id="hill" x2=".6" y2="1"><stop stop-color="#69d7ba"/><stop offset="1" stop-color="#169ba6"/></linearGradient>
+    <linearGradient id="ridge" x2=".65" y2="1"><stop stop-color="#4287ee"/><stop offset="1" stop-color="#1346be"/></linearGradient>
+    <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#f8fbff"/></linearGradient>
+    <linearGradient id="pdf" x2=".3" y2="1"><stop stop-color="#ff6f69"/><stop offset="1" stop-color="#ed393d"/></linearGradient>
+    <linearGradient id="blue" x2=".3" y2="1"><stop stop-color="#488fff"/><stop offset="1" stop-color="#1653ec"/></linearGradient>
+    <linearGradient id="fold" x2=".75" y2="1"><stop stop-color="#e5efff"/><stop offset="1" stop-color="#b1cbf6"/></linearGradient>
+    <filter id="drop" x="-60%" y="-50%" width="220%" height="240%"><feDropShadow dx="0" dy="16" stdDeviation="15" flood-color="#3365c0" flood-opacity=".19"/><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#204aa2" flood-opacity=".09"/></filter>
+    <filter id="short" x="-60%" y="-60%" width="220%" height="240%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#183e94" flood-opacity=".18"/></filter>
+    <clipPath id="photo"><rect width="225" height="187" rx="10"/></clipPath>
+    <path id="star" d="M0-14Q2-2 13 0 2 2 0 14-2 2-13 0-2-2 0-14Z"/>
+    <path id="tree" d="m0 0-10 22h5l-8 14h7l-10 18h32L6 36h7L5 22h5Z"/>
+    <pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2" fill="#87b7fb"/></pattern>
+  </defs>
+  <circle cx="278" cy="210" r="186" fill="#d8e9ff"/>
+  <circle cx="278" cy="210" r="165" fill="#c8e0ff"/>
+  <path d="M118 139C126 29 284 2 338 57S525 83 532 189C542 296 439 366 337 369S95 384 48 307C12 248 39 201 81 204" stroke="#81aff4" stroke-width="2.5" stroke-dasharray="6 9" stroke-linecap="round"/>
+  <path fill="url(#dots)" d="M19 93h69v67H19zM440 288h83v66h-83z" opacity=".56"/>
+  <g fill="#5796ff"><use href="#star" x="82" y="81"/><use href="#star" transform="translate(479 67) scale(.7)"/><use href="#star" transform="translate(524 271) scale(.77)"/><use href="#star" transform="translate(229 367) scale(.7)"/></g>
+  <g fill="#91bcff"><circle cx="384" cy="40" r="5"/><circle cx="38" cy="233" r="6"/><circle cx="127" cy="366" r="5"/><circle cx="540" cy="136" r="4"/></g>
+  <!-- A framed mountain photograph -->
+  <g transform="rotate(-10 179 204)" filter="url(#drop)">
+    <rect x="56" y="93" width="253" height="232" rx="21" fill="url(#paper)"/>
+    <g transform="translate(70 107)" clip-path="url(#photo)">
+      <rect width="225" height="187" fill="url(#sky)"/>
+      <circle cx="64" cy="52" r="22" fill="#ffda68"/>
+      <path fill="#fff" opacity=".85" d="M98 42a12 12 0 0 1 12-10 20 20 0 0 1 39 0q15-1 15 10zM-9 76a17 17 0 0 1 32-2q12-1 13 8H-9z"/>
+      <path fill="#86bcff" d="m-4 134 55-54 41 49 42-28 64-44 38 58v80H-4z"/>
+      <path fill="#377be1" d="m18 155 99-96q5-5 10 0l89 106z"/>
+      <path fill="#6199f4" d="m122 57-15 49-2 25-87 24 99-96z"/>
+      <path fill="white" d="m86 89 31-30q5-5 10 0l27 33-20-10-11 10-11-13-11 9-4-4z"/>
+      <path fill="url(#hill)" d="M-4 94Q48 98 170 165l11 29H-4z"/>
+      <path fill="url(#ridge)" d="M-3 188Q95 150 156 119t80-23v101H-3z"/>
+      <path fill="#1754bd" d="M-7 133q45 1 151 58H-7z"/>
+      <g fill="#153e9e"><use href="#tree" transform="translate(184 94) scale(.76)"/><use href="#tree" transform="translate(206 72) scale(1.2)"/><use href="#tree" transform="translate(169 119) scale(.5)"/>
+      <path d="M97 191q82-62 136-68v70z"/><use href="#tree" transform="translate(21 115) scale(.83)"/><use href="#tree" transform="translate(41 136) scale(.55)"/></g>
+    </g>
+  </g>
+  <!-- Folded PDF with an embossed red tab -->
+  <g transform="rotate(10 390 205)">
+    <path filter="url(#drop)" fill="url(#paper)" d="M284 92q0-20 20-20h122l66 66v169q0 20-20 20H304q-20 0-20-20Z"/>
+    <path d="M426 72v48q0 18 18 18h48z" fill="url(#fold)" filter="url(#short)"/>
+    <g stroke="#d4dfef" stroke-width="10" stroke-linecap="round">
+      <path d="M323 186h128M323 211h128M323 236h97M323 261h126M323 286h72"/>
+    </g>
+    <rect x="268" y="102" width="122" height="58" rx="11" fill="url(#pdf)" filter="url(#short)"/>
+    <text x="329" y="144" fill="white" text-anchor="middle" font-family="Arial,sans-serif" font-size="37" font-weight="bold" letter-spacing="1">PDF</text>
+  </g>
+  <g filter="url(#short)">
+    <circle cx="275" cy="235" r="57" fill="white"/><circle cx="275" cy="235" r="51" fill="url(#blue)"/>
+    <path d="M249 223h49l-13-13m16 37h-49l13 13" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
